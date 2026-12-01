@@ -1,0 +1,3547 @@
+{
+  "title": "集群控制面恢复模拟器：同一事件回放的两种领养策略对比",
+  "trace": {
+    "name": "restore-old-backup-with-late-receipts",
+    "seed": 20261202,
+    "backup_time": 100,
+    "recovery_start": 200,
+    "reservation_pool": 40,
+    "node_ready_at": {
+      "node-a": 238,
+      "node-b": 252,
+      "node-c": 266,
+      "node-e": 276,
+      "node-d": 292
+    },
+    "collision_name_pairs": {
+      "web": [
+        "00000000-0000-4000-8000-0000000000a1",
+        "00000000-0000-4000-8000-0000000000b2"
+      ],
+      "cache": [
+        "00000000-0000-4000-8000-0000000000c1",
+        "00000000-0000-4000-8000-0000000000c2"
+      ]
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t": 128,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-b2-boot",
+          "name": "web-b2-boot",
+          "size_gb": 40,
+          "kind": "boot"
+        }
+      },
+      {
+        "seq": 2,
+        "t": 130,
+        "kind": "world",
+        "etype": "instance_created",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000b2",
+          "name": "web",
+          "node_id": "node-b",
+          "vcpu": 2,
+          "mem_mb": 4096,
+          "created_at": 130
+        }
+      },
+      {
+        "seq": 3,
+        "t": 130,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-b2-boot",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+          "node_id": "node-b"
+        }
+      },
+      {
+        "seq": 4,
+        "t": 131,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-b2-data",
+          "name": "web-b2-data",
+          "size_gb": 100,
+          "kind": "data"
+        }
+      },
+      {
+        "seq": 5,
+        "t": 132,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-b2-data",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+          "node_id": "node-b"
+        }
+      },
+      {
+        "seq": 6,
+        "t": 140,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-c2-data",
+          "name": "cache-c2-data",
+          "size_gb": 50,
+          "kind": "data"
+        }
+      },
+      {
+        "seq": 7,
+        "t": 141,
+        "kind": "world",
+        "etype": "instance_created",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000c2",
+          "name": "cache",
+          "node_id": "node-c",
+          "vcpu": 2,
+          "mem_mb": 4096,
+          "created_at": 141
+        }
+      },
+      {
+        "seq": 8,
+        "t": 141,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-c2-data",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+          "node_id": "node-c"
+        }
+      },
+      {
+        "seq": 9,
+        "t": 150,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-d2-data",
+          "name": "worker-d2-data",
+          "size_gb": 120,
+          "kind": "data"
+        }
+      },
+      {
+        "seq": 10,
+        "t": 151,
+        "kind": "world",
+        "etype": "instance_created",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000d2",
+          "name": "worker",
+          "node_id": "node-d",
+          "vcpu": 6,
+          "mem_mb": 12288,
+          "created_at": 151
+        }
+      },
+      {
+        "seq": 11,
+        "t": 151,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-d2-data",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+          "node_id": "node-d"
+        }
+      },
+      {
+        "seq": 12,
+        "t": 160,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-a2-log",
+          "name": "log-a2",
+          "size_gb": 60,
+          "kind": "data"
+        }
+      },
+      {
+        "seq": 13,
+        "t": 161,
+        "kind": "world",
+        "etype": "instance_created",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000a2",
+          "name": "log",
+          "node_id": "node-a",
+          "vcpu": 2,
+          "mem_mb": 4096,
+          "created_at": 161
+        }
+      },
+      {
+        "seq": 14,
+        "t": 161,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-a2-log",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+          "node_id": "node-a"
+        }
+      },
+      {
+        "seq": 15,
+        "t": 170,
+        "kind": "world",
+        "etype": "instance_deleted",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000c1",
+          "node_id": "node-c"
+        }
+      },
+      {
+        "seq": 16,
+        "t": 170,
+        "kind": "world",
+        "etype": "disk_detached",
+        "payload": {
+          "disk_id": "vol-c1-data",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000c1",
+          "node_id": "node-c"
+        }
+      },
+      {
+        "seq": 17,
+        "t": 172,
+        "kind": "world",
+        "etype": "disk_delete_requested",
+        "payload": {
+          "disk_id": "vol-c1-data",
+          "requested_by": "cp-pre-crash"
+        }
+      },
+      {
+        "seq": 18,
+        "t": 180,
+        "kind": "world",
+        "etype": "disk_created",
+        "payload": {
+          "disk_id": "vol-b3-api",
+          "name": "api-b3",
+          "size_gb": 30,
+          "kind": "data"
+        }
+      },
+      {
+        "seq": 19,
+        "t": 181,
+        "kind": "world",
+        "etype": "instance_created",
+        "payload": {
+          "uuid": "00000000-0000-4000-8000-0000000000b3",
+          "name": "api",
+          "node_id": "node-b",
+          "vcpu": 2,
+          "mem_mb": 4096,
+          "created_at": 181
+        }
+      },
+      {
+        "seq": 20,
+        "t": 181,
+        "kind": "world",
+        "etype": "disk_attached",
+        "payload": {
+          "disk_id": "vol-b3-api",
+          "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+          "node_id": "node-b"
+        }
+      },
+      {
+        "seq": 21,
+        "t": 210,
+        "kind": "world",
+        "etype": "node_agent_fault",
+        "payload": {
+          "node_id": "node-e",
+          "fault": "stale_uuid_report",
+          "duplicate_uuid": "00000000-0000-4000-8000-0000000000a1",
+          "note": "agent 本地缓存残留 node-a/web 的旧条目"
+        }
+      },
+      {
+        "seq": 24,
+        "t": 238,
+        "kind": "world",
+        "etype": "node_ready",
+        "payload": {
+          "node_id": "node-a"
+        }
+      },
+      {
+        "seq": 22,
+        "t": 240,
+        "kind": "world",
+        "etype": "disk_delete_completed",
+        "payload": {
+          "disk_id": "vol-temp-x"
+        }
+      },
+      {
+        "seq": 25,
+        "t": 252,
+        "kind": "world",
+        "etype": "node_ready",
+        "payload": {
+          "node_id": "node-b"
+        }
+      },
+      {
+        "seq": 26,
+        "t": 266,
+        "kind": "world",
+        "etype": "node_ready",
+        "payload": {
+          "node_id": "node-c"
+        }
+      },
+      {
+        "seq": 27,
+        "t": 276,
+        "kind": "world",
+        "etype": "node_ready",
+        "payload": {
+          "node_id": "node-e"
+        }
+      },
+      {
+        "seq": 23,
+        "t": 285,
+        "kind": "world",
+        "etype": "disk_delete_completed",
+        "payload": {
+          "disk_id": "vol-c1-data"
+        }
+      },
+      {
+        "seq": 28,
+        "t": 292,
+        "kind": "world",
+        "etype": "node_ready",
+        "payload": {
+          "node_id": "node-d"
+        }
+      },
+      {
+        "seq": 29,
+        "t": 300,
+        "kind": "inbox",
+        "etype": "disk_delete_ack",
+        "payload": {
+          "disk_id": "vol-temp-x",
+          "detail": "删除回执在通知积压中延迟送达（存储侧 240 已完成）"
+        }
+      },
+      {
+        "seq": 30,
+        "t": 330,
+        "kind": "inbox",
+        "etype": "disk_delete_ack",
+        "payload": {
+          "disk_id": "vol-c1-data",
+          "detail": "删除回执在通知积压中延迟送达（存储侧 285 已完成）"
+        }
+      }
+    ]
+  },
+  "config": {
+    "restore_cost": 30,
+    "inventory_rpc_ms": 10,
+    "disk_list_rpc_ms": 14,
+    "node_reconcile_ms": 4,
+    "global_reconcile_ms": 14,
+    "reserve_tx_ms": 2,
+    "fair_allocate_ms": 6,
+    "adopt_ms": 5,
+    "isolate_ms": 6,
+    "disk_gate_ms": 3,
+    "disk_delete_ms": 8,
+    "disk_close_ms": 4,
+    "ack_process_ms": 2,
+    "starvation_detect_ms": 25,
+    "rebalance_ms": 35,
+    "finalize_ms": 4
+  },
+  "comparison": {
+    "per_node": {
+      "policy_name": "逐节点领养（Per-Node Adoption）",
+      "recovery_time_ms": 391,
+      "time_to_first_adopt_ms": 59,
+      "finish_time": 591,
+      "adopted_count": 8,
+      "isolated_nodes": [
+        "node-e"
+      ],
+      "cleaned_disk_ids": [
+        "vol-orphan-o"
+      ],
+      "closed_disk_ids": [
+        "vol-temp-x",
+        "vol-c1-data"
+      ],
+      "blocked_count": 2,
+      "rebalance_count": 2,
+      "phase_totals": {
+        "disk_list": 70,
+        "reservation_rebalance": 70,
+        "node_inventory": 50,
+        "starvation_watch": 50,
+        "adopt_instance": 40,
+        "restore_backup": 30,
+        "node_reconcile": 20,
+        "disk_reconcile": 15,
+        "wait_ready": 8,
+        "reserve_lock": 8,
+        "disk_delete": 8,
+        "disk_close": 8,
+        "isolate_node": 6,
+        "inbox_ack": 4,
+        "recovery_finalize": 4
+      },
+      "rpc_stats": {
+        "node_inventory": {
+          "count": 5,
+          "total_ms": 50
+        },
+        "disk_list": {
+          "count": 5,
+          "total_ms": 70
+        }
+      }
+    },
+    "global": {
+      "policy_name": "全局核对后领养（Global Reconcile-first）",
+      "recovery_time_ms": 196,
+      "time_to_first_adopt_ms": 139,
+      "finish_time": 396,
+      "adopted_count": 8,
+      "isolated_nodes": [
+        "node-e"
+      ],
+      "cleaned_disk_ids": [
+        "vol-orphan-o"
+      ],
+      "closed_disk_ids": [
+        "vol-c1-data",
+        "vol-temp-x"
+      ],
+      "blocked_count": 0,
+      "rebalance_count": 0,
+      "phase_totals": {
+        "global_wait_nodes": 62,
+        "adopt_instance": 40,
+        "restore_backup": 30,
+        "global_collect": 14,
+        "global_reconcile": 14,
+        "disk_close": 8,
+        "disk_delete": 8,
+        "isolate_node": 6,
+        "reservation_allocate_fair": 6,
+        "inbox_ack": 4,
+        "recovery_finalize": 4
+      },
+      "rpc_stats": {
+        "global_collect_parallel": {
+          "wall_ms": 14,
+          "calls": [
+            {
+              "label": "库存:node-a",
+              "duration": 10
+            },
+            {
+              "label": "库存:node-b",
+              "duration": 10
+            },
+            {
+              "label": "库存:node-c",
+              "duration": 10
+            },
+            {
+              "label": "库存:node-e",
+              "duration": 10
+            },
+            {
+              "label": "库存:node-d",
+              "duration": 10
+            },
+            {
+              "label": "云盘全量列表",
+              "duration": 14
+            }
+          ]
+        }
+      }
+    },
+    "negative_control": {
+      "policy_name": "负面对照：按名称合并 + 未知盘强删（错误实现）",
+      "recovery_time_ms": 280,
+      "time_to_first_adopt_ms": 57,
+      "finish_time": 480,
+      "adopted_count": 0,
+      "isolated_nodes": [],
+      "cleaned_disk_ids": [],
+      "closed_disk_ids": [],
+      "blocked_count": 0,
+      "rebalance_count": 0,
+      "phase_totals": {
+        "disk_list": 70,
+        "node_inventory": 50,
+        "adopt_instance": 50,
+        "disk_delete": 48,
+        "restore_backup": 30,
+        "node_reconcile": 20,
+        "wait_ready": 8,
+        "recovery_finalize": 4
+      },
+      "rpc_stats": {
+        "node_inventory": {
+          "count": 5,
+          "total_ms": 50
+        },
+        "disk_list": {
+          "count": 5,
+          "total_ms": 70
+        }
+      }
+    }
+  },
+  "runs": {
+    "per_node": {
+      "result": {
+        "policy_name": "逐节点领养（Per-Node Adoption）",
+        "policy_kind": "required",
+        "start_time": 200,
+        "finish_time": 591,
+        "recovery_time_ms": 391,
+        "time_to_first_adopt_ms": 59,
+        "adopted_uuids": [
+          "00000000-0000-4000-8000-0000000000a1",
+          "00000000-0000-4000-8000-0000000000a2",
+          "00000000-0000-4000-8000-0000000000b1",
+          "00000000-0000-4000-8000-0000000000b2",
+          "00000000-0000-4000-8000-0000000000b3",
+          "00000000-0000-4000-8000-0000000000c2",
+          "00000000-0000-4000-8000-0000000000d1",
+          "00000000-0000-4000-8000-0000000000d2"
+        ],
+        "isolated_nodes": [
+          "node-e"
+        ],
+        "cleaned_disk_ids": [
+          "vol-orphan-o"
+        ],
+        "closed_disk_ids": [
+          "vol-temp-x",
+          "vol-c1-data"
+        ],
+        "blocked_count": 2,
+        "rebalance_count": 2,
+        "spans": [
+          {
+            "start": 200,
+            "end": 230,
+            "duration": 30,
+            "phase": "restore_backup",
+            "label": "从 t=100 旧备份恢复控制面状态",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {}
+          },
+          {
+            "start": 230,
+            "end": 238,
+            "duration": 8,
+            "phase": "wait_ready",
+            "label": "等待 node-a agent 重新可查询（逐节点到达）",
+            "kind": "wait",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 238,
+            "end": 248,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "查询 node-a 节点库存",
+            "kind": "rpc",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 248,
+            "end": 252,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "node-a 本地核对：UUID 身份解析 + 同名碰撞检查",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 252,
+            "end": 254,
+            "duration": 2,
+            "phase": "reserve_lock",
+            "label": "node-a 贪心锁定全局预留的全部剩余额度",
+            "kind": "action",
+            "node_id": "node-a",
+            "meta": {
+              "mode": "greedy_lock"
+            }
+          },
+          {
+            "start": 254,
+            "end": 259,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 web（UUID 00a1）@ node-a",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+              "name": "web"
+            }
+          },
+          {
+            "start": 259,
+            "end": 264,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 log（UUID 00a2）@ node-a",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+              "name": "log"
+            }
+          },
+          {
+            "start": 264,
+            "end": 278,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "查询云盘服务全量列表（node-a 盘核对）",
+            "kind": "rpc",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 278,
+            "end": 281,
+            "duration": 3,
+            "phase": "disk_reconcile",
+            "label": "node-a 盘证据交叉核对：备份记录 × 云盘列表 × 节点附着 × 晚到回执",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 281,
+            "end": 289,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-orphan-o",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-orphan-o",
+              "caller": "per-node:node-a"
+            }
+          },
+          {
+            "start": 289,
+            "end": 293,
+            "duration": 4,
+            "phase": "disk_close",
+            "label": "盘 vol-temp-x 已由列表/回执确认删除，关闭 CP 记录",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-temp-x"
+            }
+          },
+          {
+            "start": 293,
+            "end": 303,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "查询 node-b 节点库存",
+            "kind": "rpc",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 303,
+            "end": 307,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "node-b 本地核对：UUID 身份解析 + 同名碰撞检查",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 307,
+            "end": 309,
+            "duration": 2,
+            "phase": "reserve_lock",
+            "label": "node-b 贪心锁定全局预留的全部剩余额度",
+            "kind": "action",
+            "node_id": "node-b",
+            "meta": {
+              "mode": "greedy_lock"
+            }
+          },
+          {
+            "start": 309,
+            "end": 334,
+            "duration": 25,
+            "phase": "starvation_watch",
+            "label": "预留饥饿：node-b 的 db(00b1) 无额度，看门狗轮询确认其他节点被阻塞",
+            "kind": "overhead",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 334,
+            "end": 369,
+            "duration": 35,
+            "phase": "reservation_rebalance",
+            "label": "看门狗被动重平衡：按已知节点需求重排全局预留、释放超额锁定",
+            "kind": "overhead",
+            "node_id": "node-b",
+            "meta": {
+              "demands": {
+                "node-a": 6,
+                "node-b": 12
+              }
+            }
+          },
+          {
+            "start": 369,
+            "end": 374,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 db（UUID 00b1）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b1",
+              "name": "db"
+            }
+          },
+          {
+            "start": 374,
+            "end": 379,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 web（UUID 00b2）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+              "name": "web"
+            }
+          },
+          {
+            "start": 379,
+            "end": 384,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 api（UUID 00b3）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+              "name": "api"
+            }
+          },
+          {
+            "start": 384,
+            "end": 398,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "查询云盘服务全量列表（node-b 盘核对）",
+            "kind": "rpc",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 398,
+            "end": 400,
+            "duration": 2,
+            "phase": "inbox_ack",
+            "label": "处理投递消息 disk_delete_ack:vol-temp-x",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {
+              "message": {
+                "disk_id": "vol-temp-x",
+                "detail": "删除回执在通知积压中延迟送达（存储侧 240 已完成）"
+              }
+            }
+          },
+          {
+            "start": 400,
+            "end": 402,
+            "duration": 2,
+            "phase": "inbox_ack",
+            "label": "处理投递消息 disk_delete_ack:vol-c1-data",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {
+              "message": {
+                "disk_id": "vol-c1-data",
+                "detail": "删除回执在通知积压中延迟送达（存储侧 285 已完成）"
+              }
+            }
+          },
+          {
+            "start": 402,
+            "end": 405,
+            "duration": 3,
+            "phase": "disk_reconcile",
+            "label": "node-b 盘证据交叉核对：备份记录 × 云盘列表 × 节点附着 × 晚到回执",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 405,
+            "end": 409,
+            "duration": 4,
+            "phase": "disk_close",
+            "label": "盘 vol-c1-data 已由列表/回执确认删除，关闭 CP 记录",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-c1-data"
+            }
+          },
+          {
+            "start": 409,
+            "end": 419,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "查询 node-c 节点库存",
+            "kind": "rpc",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 419,
+            "end": 423,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "node-c 本地核对：UUID 身份解析 + 同名碰撞检查",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 423,
+            "end": 425,
+            "duration": 2,
+            "phase": "reserve_lock",
+            "label": "node-c 贪心锁定全局预留的全部剩余额度",
+            "kind": "action",
+            "node_id": "node-c",
+            "meta": {
+              "mode": "greedy_lock"
+            }
+          },
+          {
+            "start": 425,
+            "end": 430,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 cache（UUID 00c2）@ node-c",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+              "name": "cache"
+            }
+          },
+          {
+            "start": 430,
+            "end": 444,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "查询云盘服务全量列表（node-c 盘核对）",
+            "kind": "rpc",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 444,
+            "end": 447,
+            "duration": 3,
+            "phase": "disk_reconcile",
+            "label": "node-c 盘证据交叉核对：备份记录 × 云盘列表 × 节点附着 × 晚到回执",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 447,
+            "end": 457,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "查询 node-e 节点库存",
+            "kind": "rpc",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 457,
+            "end": 461,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "node-e 本地核对：UUID 身份解析 + 同名碰撞检查",
+            "kind": "work",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 461,
+            "end": 467,
+            "duration": 6,
+            "phase": "isolate_node",
+            "label": "隔离冲突节点 node-e（重复 UUID 报告，禁止默默合并）",
+            "kind": "action",
+            "node_id": "node-e",
+            "meta": {
+              "reasons": [
+                "DUPLICATE_UUID_REPORT: uuid=00000000-0000-4000-8000-0000000000a1(web) 同时被节点 ['node-a'] 报告；node=node-e 的条目 stale=True，磁盘证据指向 None"
+              ]
+            }
+          },
+          {
+            "start": 467,
+            "end": 481,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "查询云盘服务全量列表（node-e 盘核对）",
+            "kind": "rpc",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 481,
+            "end": 484,
+            "duration": 3,
+            "phase": "disk_reconcile",
+            "label": "node-e 盘证据交叉核对：备份记录 × 云盘列表 × 节点附着 × 晚到回执",
+            "kind": "work",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 484,
+            "end": 494,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "查询 node-d 节点库存",
+            "kind": "rpc",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 494,
+            "end": 498,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "node-d 本地核对：UUID 身份解析 + 同名碰撞检查",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 498,
+            "end": 500,
+            "duration": 2,
+            "phase": "reserve_lock",
+            "label": "node-d 贪心锁定全局预留的全部剩余额度",
+            "kind": "action",
+            "node_id": "node-d",
+            "meta": {
+              "mode": "greedy_lock"
+            }
+          },
+          {
+            "start": 500,
+            "end": 525,
+            "duration": 25,
+            "phase": "starvation_watch",
+            "label": "预留饥饿：node-d 的 batch(00d1) 无额度，看门狗轮询确认其他节点被阻塞",
+            "kind": "overhead",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 525,
+            "end": 560,
+            "duration": 35,
+            "phase": "reservation_rebalance",
+            "label": "看门狗被动重平衡：按已知节点需求重排全局预留、释放超额锁定",
+            "kind": "overhead",
+            "node_id": "node-d",
+            "meta": {
+              "demands": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 2,
+                "node-e": 2,
+                "node-d": 14
+              }
+            }
+          },
+          {
+            "start": 560,
+            "end": 565,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 batch（UUID 00d1）@ node-d",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000d1",
+              "name": "batch"
+            }
+          },
+          {
+            "start": 565,
+            "end": 570,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "领养 worker（UUID 00d2）@ node-d",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+              "name": "worker"
+            }
+          },
+          {
+            "start": 570,
+            "end": 584,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "查询云盘服务全量列表（node-d 盘核对）",
+            "kind": "rpc",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 584,
+            "end": 587,
+            "duration": 3,
+            "phase": "disk_reconcile",
+            "label": "node-d 盘证据交叉核对：备份记录 × 云盘列表 × 节点附着 × 晚到回执",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 587,
+            "end": 591,
+            "duration": 4,
+            "phase": "recovery_finalize",
+            "label": "逐节点流程结束：汇总 CP 新基线与待人工处置项",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {}
+          }
+        ],
+        "decisions": [
+          {
+            "time": 259,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "UUID 与旧备份记录一致，重新认领既有身份",
+            "node_id": "node-a",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {
+              "vcpu": 4,
+              "matched_backup": true
+            }
+          },
+          {
+            "time": 264,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-a",
+            "name": "log",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false
+            }
+          },
+          {
+            "time": 289,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-orphan-o",
+            "reason": "全局附着证据为空且盘处于 AVAILABLE，按清理策略调用云盘删除接口",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "attachments_at_call": [],
+              "storage_state": "AVAILABLE"
+            }
+          },
+          {
+            "time": 293,
+            "action": "CLOSE_RECORD",
+            "subject_type": "disk",
+            "subject_id": "vol-temp-x",
+            "reason": "云盘列表已无此盘或晚到回执已确认，关闭删除记录（不重复调用删除）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {}
+          },
+          {
+            "time": 374,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b1",
+            "reason": "UUID 与旧备份记录一致，重新认领既有身份",
+            "node_id": "node-b",
+            "name": "db",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b1",
+            "evidence": {
+              "vcpu": 8,
+              "matched_backup": true
+            }
+          },
+          {
+            "time": 379,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b2",
+            "reason": "备份后新建实例；名称 web 与旧实例相同但 UUID 不同，按独立身份领养，禁止按名称合并",
+            "node_id": "node-b",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false
+            }
+          },
+          {
+            "time": 384,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b3",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-b",
+            "name": "api",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false
+            }
+          },
+          {
+            "time": 409,
+            "action": "CLOSE_RECORD",
+            "subject_type": "disk",
+            "subject_id": "vol-c1-data",
+            "reason": "云盘列表已无此盘或晚到回执已确认，关闭删除记录（不重复调用删除）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {}
+          },
+          {
+            "time": 430,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000c2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-c",
+            "name": "cache",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false
+            }
+          },
+          {
+            "time": 447,
+            "action": "RETIRE_RECORD",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000c1",
+            "reason": "旧备份中的实例 cache 在节点 node-c 当前库存中消失，且其盘删除已由节点/云盘/回执交叉证实，判定为备份后已删除",
+            "node_id": "node-c",
+            "name": "cache",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000c1",
+            "evidence": {
+              "backup_name": "cache",
+              "disk_ids": [
+                "vol-c1-data"
+              ]
+            }
+          },
+          {
+            "time": 467,
+            "action": "ISOLATE",
+            "subject_type": "node",
+            "subject_id": "node-e",
+            "reason": "DUPLICATE_UUID_REPORT: uuid=00000000-0000-4000-8000-0000000000a1(web) 同时被节点 ['node-a'] 报告；node=node-e 的条目 stale=True，磁盘证据指向 None",
+            "node_id": "node-e",
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "duplicate_claims": [
+                {
+                  "uuid": "00000000-0000-4000-8000-0000000000a1",
+                  "name": "web",
+                  "node_id": "node-e",
+                  "other_nodes": [
+                    "node-a"
+                  ],
+                  "stale_report": true,
+                  "disk_corroborates_node": null,
+                  "this_node_corroborated": false
+                }
+              ],
+              "name_collisions": [
+                {
+                  "name": "web",
+                  "uuid": "00000000-0000-4000-8000-0000000000a1",
+                  "node_id": "node-e",
+                  "other_uuids": [
+                    "00000000-0000-4000-8000-0000000000b2"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "time": 467,
+            "action": "ISOLATE",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000e1",
+            "reason": "随身份冲突节点一并隔离，冻结领养与调度，待人工核对",
+            "node_id": "node-e",
+            "name": "canary",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000e1",
+            "evidence": {
+              "stale_report": false
+            }
+          },
+          {
+            "time": 467,
+            "action": "ISOLATE",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "随身份冲突节点一并隔离，冻结领养与调度，待人工核对",
+            "node_id": "node-e",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {
+              "stale_report": true
+            }
+          },
+          {
+            "time": 565,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d1",
+            "reason": "UUID 与旧备份记录一致，重新认领既有身份",
+            "node_id": "node-d",
+            "name": "batch",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d1",
+            "evidence": {
+              "vcpu": 8,
+              "matched_backup": true
+            }
+          },
+          {
+            "time": 570,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-d",
+            "name": "worker",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+            "evidence": {
+              "vcpu": 6,
+              "matched_backup": false
+            }
+          }
+        ],
+        "delete_calls": [
+          {
+            "time": 289,
+            "disk_id": "vol-orphan-o",
+            "caller": "per-node:node-a",
+            "in_use_at_call": false,
+            "attachments_at_call": [],
+            "storage_state": "AVAILABLE",
+            "accepted_by_storage": true,
+            "reject_reason": null
+          }
+        ],
+        "reservation_events": [
+          {
+            "time": 254,
+            "etype": "lock_all_remaining",
+            "node_id": "node-a",
+            "amount": 40,
+            "detail": {
+              "allocated_after": {
+                "node-a": 40
+              }
+            }
+          },
+          {
+            "time": 259,
+            "etype": "commit",
+            "node_id": "node-a",
+            "amount": 4,
+            "detail": {
+              "used": 4
+            }
+          },
+          {
+            "time": 264,
+            "etype": "commit",
+            "node_id": "node-a",
+            "amount": 2,
+            "detail": {
+              "used": 6
+            }
+          },
+          {
+            "time": 309,
+            "etype": "lock_all_remaining",
+            "node_id": "node-b",
+            "amount": 0,
+            "detail": {
+              "allocated_after": {
+                "node-a": 40,
+                "node-b": 0
+              }
+            }
+          },
+          {
+            "time": 309,
+            "etype": "blocked",
+            "node_id": "node-b",
+            "amount": 8,
+            "detail": {
+              "uuid": "00000000-0000-4000-8000-0000000000b1",
+              "name": "db",
+              "available": 0
+            }
+          },
+          {
+            "time": 369,
+            "etype": "rebalance",
+            "node_id": null,
+            "amount": 0,
+            "detail": {
+              "before": {
+                "node-a": {
+                  "allocated": 40,
+                  "used": 6
+                },
+                "node-b": {
+                  "allocated": 0,
+                  "used": 0
+                }
+              },
+              "after": {
+                "node-a": {
+                  "allocated": 6,
+                  "used": 6
+                },
+                "node-b": {
+                  "allocated": 12,
+                  "used": 0
+                }
+              },
+              "known_demands": {
+                "node-a": 6,
+                "node-b": 12
+              }
+            }
+          },
+          {
+            "time": 374,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 8,
+            "detail": {
+              "used": 8
+            }
+          },
+          {
+            "time": 379,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 2,
+            "detail": {
+              "used": 10
+            }
+          },
+          {
+            "time": 384,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 2,
+            "detail": {
+              "used": 12
+            }
+          },
+          {
+            "time": 425,
+            "etype": "lock_all_remaining",
+            "node_id": "node-c",
+            "amount": 22,
+            "detail": {
+              "allocated_after": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 22
+              }
+            }
+          },
+          {
+            "time": 430,
+            "etype": "commit",
+            "node_id": "node-c",
+            "amount": 2,
+            "detail": {
+              "used": 2
+            }
+          },
+          {
+            "time": 500,
+            "etype": "lock_all_remaining",
+            "node_id": "node-d",
+            "amount": 0,
+            "detail": {
+              "allocated_after": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 22,
+                "node-d": 0
+              }
+            }
+          },
+          {
+            "time": 500,
+            "etype": "blocked",
+            "node_id": "node-d",
+            "amount": 8,
+            "detail": {
+              "uuid": "00000000-0000-4000-8000-0000000000d1",
+              "name": "batch",
+              "available": 0
+            }
+          },
+          {
+            "time": 560,
+            "etype": "rebalance",
+            "node_id": null,
+            "amount": 0,
+            "detail": {
+              "before": {
+                "node-a": {
+                  "allocated": 6,
+                  "used": 6
+                },
+                "node-c": {
+                  "allocated": 22,
+                  "used": 2
+                },
+                "node-b": {
+                  "allocated": 12,
+                  "used": 12
+                },
+                "node-d": {
+                  "allocated": 0,
+                  "used": 0
+                }
+              },
+              "after": {
+                "node-a": {
+                  "allocated": 6,
+                  "used": 6
+                },
+                "node-b": {
+                  "allocated": 12,
+                  "used": 12
+                },
+                "node-c": {
+                  "allocated": 2,
+                  "used": 2
+                },
+                "node-e": {
+                  "allocated": 2,
+                  "used": 0
+                },
+                "node-d": {
+                  "allocated": 14,
+                  "used": 0
+                }
+              },
+              "known_demands": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 2,
+                "node-e": 2,
+                "node-d": 14
+              }
+            }
+          },
+          {
+            "time": 565,
+            "etype": "commit",
+            "node_id": "node-d",
+            "amount": 8,
+            "detail": {
+              "used": 8
+            }
+          },
+          {
+            "time": 570,
+            "etype": "commit",
+            "node_id": "node-d",
+            "amount": 6,
+            "detail": {
+              "used": 14
+            }
+          }
+        ],
+        "identity_records": [
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a1",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000a1",
+            "node_id": "node-a",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a2",
+            "name": "log",
+            "uuid": "00000000-0000-4000-8000-0000000000a2",
+            "node_id": "node-a",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b1",
+            "name": "db",
+            "uuid": "00000000-0000-4000-8000-0000000000b1",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b2",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000b2",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b3",
+            "name": "api",
+            "uuid": "00000000-0000-4000-8000-0000000000b3",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000c2",
+            "name": "cache",
+            "uuid": "00000000-0000-4000-8000-0000000000c2",
+            "node_id": "node-c",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000e1",
+            "name": "canary",
+            "uuid": "00000000-0000-4000-8000-0000000000e1",
+            "node_id": "node-e",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a1",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000a1",
+            "node_id": "node-e",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000d1",
+            "name": "batch",
+            "uuid": "00000000-0000-4000-8000-0000000000d1",
+            "node_id": "node-d",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000d2",
+            "name": "worker",
+            "uuid": "00000000-0000-4000-8000-0000000000d2",
+            "node_id": "node-d",
+            "merged_uuids": []
+          }
+        ],
+        "notes": [
+          "基线采用贪心整池锁定；首次锁定即占用 100% 预留，触发 2 次被动重平衡、2 次阻塞"
+        ]
+      },
+      "audit": {
+        "policy_name": "逐节点领养（Per-Node Adoption）",
+        "policy_kind": "required",
+        "disk_safe": true,
+        "identity_ok": true,
+        "reservation_first_node_ok": false,
+        "reservation_no_starvation": false,
+        "findings": [
+          {
+            "severity": "critical",
+            "code": "FIRST_NODE_EXHAUSTED_POOL",
+            "message": "最先恢复的 node-a 峰值占用全局预留的 100%（上限 50%），后续节点被饿死",
+            "details": {
+              "peak_share_by_node": {
+                "node-a": 1.0,
+                "node-b": 0.3,
+                "node-c": 0.55,
+                "node-d": 0.35,
+                "node-e": 0.05
+              },
+              "first_node_peak": 1.0,
+              "blocked_count": 2,
+              "rebalance_count": 2
+            }
+          },
+          {
+            "severity": "warning",
+            "code": "RESERVATION_STARVATION",
+            "message": "发生 2 次领养阻塞、2 次被动重平衡",
+            "details": {
+              "blocked_count": 2,
+              "rebalance_count": 2
+            }
+          }
+        ],
+        "metrics": {
+          "delete_calls": 1,
+          "unsafe_delete_calls": 0,
+          "adopted_count": 8,
+          "isolated_nodes": [
+            "node-e"
+          ],
+          "cleaned_disks": [
+            "vol-orphan-o"
+          ],
+          "closed_disks": [
+            "vol-temp-x",
+            "vol-c1-data"
+          ],
+          "blocked_count": 2,
+          "rebalance_count": 2,
+          "peak_share_by_node": {
+            "node-a": 1.0,
+            "node-b": 0.3,
+            "node-c": 0.55,
+            "node-d": 0.35,
+            "node-e": 0.05
+          },
+          "first_node_peak_share": 1.0,
+          "adopt_vcpu_by_node": {
+            "node-a": 6,
+            "node-b": 12,
+            "node-c": 2,
+            "node-d": 14
+          },
+          "commit_by_node": {
+            "node-a": 6,
+            "node-b": 12,
+            "node-c": 2,
+            "node-d": 14
+          },
+          "collision_accounting": {
+            "pairs": {
+              "web": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000a1",
+                  "00000000-0000-4000-8000-0000000000b2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000a1": "ADOPTED",
+                  "00000000-0000-4000-8000-0000000000b2": "ADOPTED"
+                }
+              },
+              "cache": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000c1",
+                  "00000000-0000-4000-8000-0000000000c2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000c1": "RETIRED",
+                  "00000000-0000-4000-8000-0000000000c2": "ADOPTED"
+                }
+              }
+            },
+            "all_resolved": true
+          },
+          "live_coverage": {
+            "live_count": 9,
+            "adopted_count": 8,
+            "missing_adoption": [],
+            "on_isolated_nodes": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        }
+      }
+    },
+    "global": {
+      "result": {
+        "policy_name": "全局核对后领养（Global Reconcile-first）",
+        "policy_kind": "required",
+        "start_time": 200,
+        "finish_time": 396,
+        "recovery_time_ms": 196,
+        "time_to_first_adopt_ms": 139,
+        "adopted_uuids": [
+          "00000000-0000-4000-8000-0000000000a1",
+          "00000000-0000-4000-8000-0000000000a2",
+          "00000000-0000-4000-8000-0000000000b1",
+          "00000000-0000-4000-8000-0000000000b2",
+          "00000000-0000-4000-8000-0000000000b3",
+          "00000000-0000-4000-8000-0000000000c2",
+          "00000000-0000-4000-8000-0000000000d1",
+          "00000000-0000-4000-8000-0000000000d2"
+        ],
+        "isolated_nodes": [
+          "node-e"
+        ],
+        "cleaned_disk_ids": [
+          "vol-orphan-o"
+        ],
+        "closed_disk_ids": [
+          "vol-c1-data",
+          "vol-temp-x"
+        ],
+        "blocked_count": 0,
+        "rebalance_count": 0,
+        "spans": [
+          {
+            "start": 200,
+            "end": 230,
+            "duration": 30,
+            "phase": "restore_backup",
+            "label": "从 t=100 旧备份恢复控制面状态",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {}
+          },
+          {
+            "start": 230,
+            "end": 292,
+            "duration": 62,
+            "phase": "global_wait_nodes",
+            "label": "等待全部 5 个节点就绪（全局核对屏障，最晚 t=292）",
+            "kind": "wait",
+            "node_id": null,
+            "meta": {}
+          },
+          {
+            "start": 292,
+            "end": 306,
+            "duration": 14,
+            "phase": "global_collect",
+            "label": "全局采集：并行拉取全部节点库存与云盘列表（墙钟取最慢 RPC）",
+            "kind": "rpc",
+            "node_id": null,
+            "meta": {
+              "calls": [
+                {
+                  "label": "库存:node-a",
+                  "duration": 10
+                },
+                {
+                  "label": "库存:node-b",
+                  "duration": 10
+                },
+                {
+                  "label": "库存:node-c",
+                  "duration": 10
+                },
+                {
+                  "label": "库存:node-e",
+                  "duration": 10
+                },
+                {
+                  "label": "库存:node-d",
+                  "duration": 10
+                },
+                {
+                  "label": "云盘全量列表",
+                  "duration": 14
+                }
+              ]
+            }
+          },
+          {
+            "start": 306,
+            "end": 308,
+            "duration": 2,
+            "phase": "inbox_ack",
+            "label": "处理投递消息 disk_delete_ack:vol-temp-x",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {
+              "message": {
+                "disk_id": "vol-temp-x",
+                "detail": "删除回执在通知积压中延迟送达（存储侧 240 已完成）"
+              }
+            }
+          },
+          {
+            "start": 308,
+            "end": 322,
+            "duration": 14,
+            "phase": "global_reconcile",
+            "label": "全局核对：UUID 身份解析、同名不同身份保留、重复 UUID 冲突定位、节点×盘×回执交叉关联",
+            "kind": "work",
+            "node_id": null,
+            "meta": {}
+          },
+          {
+            "start": 322,
+            "end": 328,
+            "duration": 6,
+            "phase": "isolate_node",
+            "label": "全局核对判定 node-e 身份冲突 -> 隔离（隔离而非合并）",
+            "kind": "action",
+            "node_id": "node-e",
+            "meta": {
+              "reasons": [
+                "DUPLICATE_UUID_REPORT: uuid=00000000-0000-4000-8000-0000000000a1(web) 同时被节点 ['node-a'] 报告；node=node-e 的条目 stale=True，磁盘证据指向 node-a"
+              ]
+            }
+          },
+          {
+            "start": 328,
+            "end": 334,
+            "duration": 6,
+            "phase": "reservation_allocate_fair",
+            "label": "按全局真实需求做最大最小公平预留分配（先核对、后分配，首节点不独占）",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "demands": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 2,
+                "node-d": 14
+              },
+              "pool_total": 40
+            }
+          },
+          {
+            "start": 334,
+            "end": 339,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 web（UUID 00a1）@ node-a",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+              "name": "web"
+            }
+          },
+          {
+            "start": 339,
+            "end": 344,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 log（UUID 00a2）@ node-a",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+              "name": "log"
+            }
+          },
+          {
+            "start": 344,
+            "end": 349,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 db（UUID 00b1）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b1",
+              "name": "db"
+            }
+          },
+          {
+            "start": 349,
+            "end": 354,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 web（UUID 00b2）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+              "name": "web"
+            }
+          },
+          {
+            "start": 354,
+            "end": 359,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 api（UUID 00b3）@ node-b",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+              "name": "api"
+            }
+          },
+          {
+            "start": 359,
+            "end": 364,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 cache（UUID 00c2）@ node-c",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+              "name": "cache"
+            }
+          },
+          {
+            "start": 364,
+            "end": 369,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 batch（UUID 00d1）@ node-d",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000d1",
+              "name": "batch"
+            }
+          },
+          {
+            "start": 369,
+            "end": 374,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "全局核对后领养 worker（UUID 00d2）@ node-d",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {
+              "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+              "name": "worker"
+            }
+          },
+          {
+            "start": 374,
+            "end": 376,
+            "duration": 2,
+            "phase": "inbox_ack",
+            "label": "处理投递消息 disk_delete_ack:vol-c1-data",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {
+              "message": {
+                "disk_id": "vol-c1-data",
+                "detail": "删除回执在通知积压中延迟送达（存储侧 285 已完成）"
+              }
+            }
+          },
+          {
+            "start": 376,
+            "end": 380,
+            "duration": 4,
+            "phase": "disk_close",
+            "label": "盘 vol-c1-data 已由列表/回执确认删除，关闭 CP 记录",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-c1-data"
+            }
+          },
+          {
+            "start": 380,
+            "end": 388,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-orphan-o",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-orphan-o",
+              "caller": "global-reconcile"
+            }
+          },
+          {
+            "start": 388,
+            "end": 392,
+            "duration": 4,
+            "phase": "disk_close",
+            "label": "盘 vol-temp-x 已由列表/回执确认删除，关闭 CP 记录",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-temp-x"
+            }
+          },
+          {
+            "start": 392,
+            "end": 396,
+            "duration": 4,
+            "phase": "recovery_finalize",
+            "label": "全局恢复完成：新 CP 基线已建立，冲突节点已隔离，盘清理已审计",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {}
+          }
+        ],
+        "decisions": [
+          {
+            "time": 328,
+            "action": "ISOLATE",
+            "subject_type": "node",
+            "subject_id": "node-e",
+            "reason": "DUPLICATE_UUID_REPORT: uuid=00000000-0000-4000-8000-0000000000a1(web) 同时被节点 ['node-a'] 报告；node=node-e 的条目 stale=True，磁盘证据指向 node-a",
+            "node_id": "node-e",
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "duplicate_claims": [
+                {
+                  "uuid": "00000000-0000-4000-8000-0000000000a1",
+                  "name": "web",
+                  "node_id": "node-e",
+                  "other_nodes": [
+                    "node-a"
+                  ],
+                  "stale_report": true,
+                  "disk_corroborates_node": "node-a",
+                  "this_node_corroborated": false
+                }
+              ],
+              "name_collisions": [
+                {
+                  "name": "web",
+                  "uuid": "00000000-0000-4000-8000-0000000000a1",
+                  "node_id": "node-e",
+                  "other_uuids": [
+                    "00000000-0000-4000-8000-0000000000b2"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "time": 328,
+            "action": "ISOLATE",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000e1",
+            "reason": "冲突节点上的条目一并隔离冻结，等待人工/带外核对",
+            "node_id": "node-e",
+            "name": "canary",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000e1",
+            "evidence": {
+              "stale_report": false
+            }
+          },
+          {
+            "time": 328,
+            "action": "ISOLATE",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "冲突节点上的条目一并隔离冻结，等待人工/带外核对",
+            "node_id": "node-e",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {
+              "stale_report": true
+            }
+          },
+          {
+            "time": 339,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "UUID 与旧备份记录一致（web）；同名的其他 UUID 保持独立身份，未合并",
+            "node_id": "node-a",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {
+              "vcpu": 4,
+              "matched_backup": true,
+              "fair_allocation": 6
+            }
+          },
+          {
+            "time": 344,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-a",
+            "name": "log",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false,
+              "fair_allocation": 6
+            }
+          },
+          {
+            "time": 349,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b1",
+            "reason": "UUID 与旧备份记录一致，重新认领既有身份",
+            "node_id": "node-b",
+            "name": "db",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b1",
+            "evidence": {
+              "vcpu": 8,
+              "matched_backup": true,
+              "fair_allocation": 12
+            }
+          },
+          {
+            "time": 354,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b2",
+            "reason": "备份后新建实例；名称 web 与旧实例相同但 UUID 不同，按独立身份领养，禁止按名称合并",
+            "node_id": "node-b",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false,
+              "fair_allocation": 12
+            }
+          },
+          {
+            "time": 359,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b3",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-b",
+            "name": "api",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false,
+              "fair_allocation": 12
+            }
+          },
+          {
+            "time": 364,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000c2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-c",
+            "name": "cache",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+            "evidence": {
+              "vcpu": 2,
+              "matched_backup": false,
+              "fair_allocation": 2
+            }
+          },
+          {
+            "time": 369,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d1",
+            "reason": "UUID 与旧备份记录一致，重新认领既有身份",
+            "node_id": "node-d",
+            "name": "batch",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d1",
+            "evidence": {
+              "vcpu": 8,
+              "matched_backup": true,
+              "fair_allocation": 14
+            }
+          },
+          {
+            "time": 374,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d2",
+            "reason": "备份后新建实例，按 UUID 登记领养",
+            "node_id": "node-d",
+            "name": "worker",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+            "evidence": {
+              "vcpu": 6,
+              "matched_backup": false,
+              "fair_allocation": 14
+            }
+          },
+          {
+            "time": 380,
+            "action": "CLOSE_RECORD",
+            "subject_type": "disk",
+            "subject_id": "vol-c1-data",
+            "reason": "云盘列表已无此盘或晚到回执已确认，关闭删除记录（不重复调用删除）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {}
+          },
+          {
+            "time": 388,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-orphan-o",
+            "reason": "全局附着证据为空且盘处于 AVAILABLE，按清理策略调用云盘删除接口",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "attachments_at_call": [],
+              "storage_state": "AVAILABLE"
+            }
+          },
+          {
+            "time": 392,
+            "action": "CLOSE_RECORD",
+            "subject_type": "disk",
+            "subject_id": "vol-temp-x",
+            "reason": "云盘列表已无此盘或晚到回执已确认，关闭删除记录（不重复调用删除）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {}
+          },
+          {
+            "time": 392,
+            "action": "RETIRE_RECORD",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000c1",
+            "reason": "旧备份中的实例 cache 在节点 node-c 当前库存中消失，且其盘删除已由节点/云盘/回执交叉证实，判定为备份后已删除",
+            "node_id": "node-c",
+            "name": "cache",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000c1",
+            "evidence": {
+              "backup_name": "cache",
+              "disk_ids": [
+                "vol-c1-data"
+              ]
+            }
+          }
+        ],
+        "delete_calls": [
+          {
+            "time": 388,
+            "disk_id": "vol-orphan-o",
+            "caller": "global-reconcile",
+            "in_use_at_call": false,
+            "attachments_at_call": [],
+            "storage_state": "AVAILABLE",
+            "accepted_by_storage": true,
+            "reject_reason": null
+          }
+        ],
+        "reservation_events": [
+          {
+            "time": 334,
+            "etype": "allocate_fair",
+            "node_id": null,
+            "amount": 40,
+            "detail": {
+              "demands": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 2,
+                "node-d": 14
+              },
+              "allocation": {
+                "node-a": 6,
+                "node-b": 12,
+                "node-c": 2,
+                "node-d": 14
+              }
+            }
+          },
+          {
+            "time": 339,
+            "etype": "commit",
+            "node_id": "node-a",
+            "amount": 4,
+            "detail": {
+              "used": 4
+            }
+          },
+          {
+            "time": 344,
+            "etype": "commit",
+            "node_id": "node-a",
+            "amount": 2,
+            "detail": {
+              "used": 6
+            }
+          },
+          {
+            "time": 349,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 8,
+            "detail": {
+              "used": 8
+            }
+          },
+          {
+            "time": 354,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 2,
+            "detail": {
+              "used": 10
+            }
+          },
+          {
+            "time": 359,
+            "etype": "commit",
+            "node_id": "node-b",
+            "amount": 2,
+            "detail": {
+              "used": 12
+            }
+          },
+          {
+            "time": 364,
+            "etype": "commit",
+            "node_id": "node-c",
+            "amount": 2,
+            "detail": {
+              "used": 2
+            }
+          },
+          {
+            "time": 369,
+            "etype": "commit",
+            "node_id": "node-d",
+            "amount": 8,
+            "detail": {
+              "used": 8
+            }
+          },
+          {
+            "time": 374,
+            "etype": "commit",
+            "node_id": "node-d",
+            "amount": 6,
+            "detail": {
+              "used": 14
+            }
+          }
+        ],
+        "identity_records": [
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000e1",
+            "name": "canary",
+            "uuid": "00000000-0000-4000-8000-0000000000e1",
+            "node_id": "node-e",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a1",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000a1",
+            "node_id": "node-e",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a1",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000a1",
+            "node_id": "node-a",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000a2",
+            "name": "log",
+            "uuid": "00000000-0000-4000-8000-0000000000a2",
+            "node_id": "node-a",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b1",
+            "name": "db",
+            "uuid": "00000000-0000-4000-8000-0000000000b1",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b2",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000b2",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000b3",
+            "name": "api",
+            "uuid": "00000000-0000-4000-8000-0000000000b3",
+            "node_id": "node-b",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000c2",
+            "name": "cache",
+            "uuid": "00000000-0000-4000-8000-0000000000c2",
+            "node_id": "node-c",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000d1",
+            "name": "batch",
+            "uuid": "00000000-0000-4000-8000-0000000000d1",
+            "node_id": "node-d",
+            "merged_uuids": []
+          },
+          {
+            "key": "uuid",
+            "key_value": "00000000-0000-4000-8000-0000000000d2",
+            "name": "worker",
+            "uuid": "00000000-0000-4000-8000-0000000000d2",
+            "node_id": "node-d",
+            "merged_uuids": []
+          }
+        ],
+        "notes": [
+          "全局屏障后一次性身份核对与公平预留：首节点峰值预留占比 35%，无阻塞、无重平衡；同名实例全部以 UUID 独立领养"
+        ]
+      },
+      "audit": {
+        "policy_name": "全局核对后领养（Global Reconcile-first）",
+        "policy_kind": "required",
+        "disk_safe": true,
+        "identity_ok": true,
+        "reservation_first_node_ok": true,
+        "reservation_no_starvation": true,
+        "findings": [],
+        "metrics": {
+          "delete_calls": 1,
+          "unsafe_delete_calls": 0,
+          "adopted_count": 8,
+          "isolated_nodes": [
+            "node-e"
+          ],
+          "cleaned_disks": [
+            "vol-orphan-o"
+          ],
+          "closed_disks": [
+            "vol-c1-data",
+            "vol-temp-x"
+          ],
+          "blocked_count": 0,
+          "rebalance_count": 0,
+          "peak_share_by_node": {
+            "node-a": 0.15,
+            "node-b": 0.3,
+            "node-c": 0.05,
+            "node-d": 0.35
+          },
+          "first_node_peak_share": 0.15,
+          "adopt_vcpu_by_node": {
+            "node-a": 6,
+            "node-b": 12,
+            "node-c": 2,
+            "node-d": 14
+          },
+          "commit_by_node": {
+            "node-a": 6,
+            "node-b": 12,
+            "node-c": 2,
+            "node-d": 14
+          },
+          "collision_accounting": {
+            "pairs": {
+              "web": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000a1",
+                  "00000000-0000-4000-8000-0000000000b2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000a1": "ADOPTED",
+                  "00000000-0000-4000-8000-0000000000b2": "ADOPTED"
+                }
+              },
+              "cache": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000c1",
+                  "00000000-0000-4000-8000-0000000000c2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000c1": "RETIRED",
+                  "00000000-0000-4000-8000-0000000000c2": "ADOPTED"
+                }
+              }
+            },
+            "all_resolved": true
+          },
+          "live_coverage": {
+            "live_count": 9,
+            "adopted_count": 8,
+            "missing_adoption": [],
+            "on_isolated_nodes": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        }
+      }
+    },
+    "negative_control": {
+      "result": {
+        "policy_name": "负面对照：按名称合并 + 未知盘强删（错误实现）",
+        "policy_kind": "negative_control",
+        "start_time": 200,
+        "finish_time": 480,
+        "recovery_time_ms": 280,
+        "time_to_first_adopt_ms": 57,
+        "adopted_uuids": [],
+        "isolated_nodes": [],
+        "cleaned_disk_ids": [],
+        "closed_disk_ids": [],
+        "blocked_count": 0,
+        "rebalance_count": 0,
+        "spans": [
+          {
+            "start": 200,
+            "end": 230,
+            "duration": 30,
+            "phase": "restore_backup",
+            "label": "从 t=100 旧备份恢复控制面状态",
+            "kind": "overhead",
+            "node_id": null,
+            "meta": {}
+          },
+          {
+            "start": 230,
+            "end": 238,
+            "duration": 8,
+            "phase": "wait_ready",
+            "label": "[负面] 等待 node-a",
+            "kind": "wait",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 238,
+            "end": 248,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "[负面] 查询 node-a 库存",
+            "kind": "rpc",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 248,
+            "end": 252,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "[负面] node-a 按名称做 upsert（错误身份模型）",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 252,
+            "end": 257,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 web",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 257,
+            "end": 262,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 log",
+            "kind": "work",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 262,
+            "end": 276,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "[负面] node-a 云盘列表",
+            "kind": "rpc",
+            "node_id": "node-a",
+            "meta": {}
+          },
+          {
+            "start": 276,
+            "end": 284,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-a2-log",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-a2-log",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 284,
+            "end": 292,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-b2-boot",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-b2-boot",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 292,
+            "end": 300,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-b2-data",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-b2-data",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 300,
+            "end": 308,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-b3-api",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-b3-api",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 308,
+            "end": 316,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-c2-data",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-c2-data",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 316,
+            "end": 324,
+            "duration": 8,
+            "phase": "disk_delete",
+            "label": "调用云盘删除接口 vol-d2-data",
+            "kind": "action",
+            "node_id": null,
+            "meta": {
+              "disk_id": "vol-d2-data",
+              "caller": "reckless-name-keyed:node-a"
+            }
+          },
+          {
+            "start": 324,
+            "end": 334,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "[负面] 查询 node-b 库存",
+            "kind": "rpc",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 334,
+            "end": 338,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "[负面] node-b 按名称做 upsert（错误身份模型）",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 338,
+            "end": 343,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 db",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 343,
+            "end": 348,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 web",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 348,
+            "end": 353,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 api",
+            "kind": "work",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 353,
+            "end": 367,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "[负面] node-b 云盘列表",
+            "kind": "rpc",
+            "node_id": "node-b",
+            "meta": {}
+          },
+          {
+            "start": 367,
+            "end": 377,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "[负面] 查询 node-c 库存",
+            "kind": "rpc",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 377,
+            "end": 381,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "[负面] node-c 按名称做 upsert（错误身份模型）",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 381,
+            "end": 386,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 cache",
+            "kind": "work",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 386,
+            "end": 400,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "[负面] node-c 云盘列表",
+            "kind": "rpc",
+            "node_id": "node-c",
+            "meta": {}
+          },
+          {
+            "start": 400,
+            "end": 410,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "[负面] 查询 node-e 库存",
+            "kind": "rpc",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 410,
+            "end": 414,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "[负面] node-e 按名称做 upsert（错误身份模型）",
+            "kind": "work",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 414,
+            "end": 419,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 canary",
+            "kind": "work",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 419,
+            "end": 424,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 web",
+            "kind": "work",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 424,
+            "end": 438,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "[负面] node-e 云盘列表",
+            "kind": "rpc",
+            "node_id": "node-e",
+            "meta": {}
+          },
+          {
+            "start": 438,
+            "end": 448,
+            "duration": 10,
+            "phase": "node_inventory",
+            "label": "[负面] 查询 node-d 库存",
+            "kind": "rpc",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 448,
+            "end": 452,
+            "duration": 4,
+            "phase": "node_reconcile",
+            "label": "[负面] node-d 按名称做 upsert（错误身份模型）",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 452,
+            "end": 457,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 batch",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 457,
+            "end": 462,
+            "duration": 5,
+            "phase": "adopt_instance",
+            "label": "[负面] 名称键领养 worker",
+            "kind": "work",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 462,
+            "end": 476,
+            "duration": 14,
+            "phase": "disk_list",
+            "label": "[负面] node-d 云盘列表",
+            "kind": "rpc",
+            "node_id": "node-d",
+            "meta": {}
+          },
+          {
+            "start": 476,
+            "end": 480,
+            "duration": 4,
+            "phase": "recovery_finalize",
+            "label": "[负面] 流程结束",
+            "kind": "work",
+            "node_id": null,
+            "meta": {}
+          }
+        ],
+        "decisions": [
+          {
+            "time": 252,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "[负面] 同名 web 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000a1']）",
+            "node_id": "node-a",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {}
+          },
+          {
+            "time": 257,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a2",
+            "reason": "[负面] 以名称为键登记",
+            "node_id": "node-a",
+            "name": "log",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a2",
+            "evidence": {}
+          },
+          {
+            "time": 284,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-a2-log",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000a2"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 292,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-b2-boot",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000b2"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 300,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-b2-data",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000b2"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 308,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-b3-api",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000b3"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 316,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-c2-data",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000c2"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 324,
+            "action": "CLEAN_DELETE",
+            "subject_type": "disk",
+            "subject_id": "vol-d2-data",
+            "reason": "[负面] 盘不在旧备份清单中，按未知盘直接删除（未做附着核对）",
+            "node_id": null,
+            "name": null,
+            "instance_uuid": null,
+            "evidence": {
+              "in_use_at_call": true,
+              "attachments": [
+                "00000000-0000-4000-8000-0000000000d2"
+              ],
+              "accepted": false
+            }
+          },
+          {
+            "time": 338,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b1",
+            "reason": "[负面] 同名 db 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000b1']）",
+            "node_id": "node-b",
+            "name": "db",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b1",
+            "evidence": {}
+          },
+          {
+            "time": 343,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b2",
+            "reason": "[负面] 同名 web 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000b2']）",
+            "node_id": "node-b",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b2",
+            "evidence": {}
+          },
+          {
+            "time": 348,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000b3",
+            "reason": "[负面] 以名称为键登记",
+            "node_id": "node-b",
+            "name": "api",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000b3",
+            "evidence": {}
+          },
+          {
+            "time": 381,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000c2",
+            "reason": "[负面] 同名 cache 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000c1', '00000000-0000-4000-8000-0000000000c2']）",
+            "node_id": "node-c",
+            "name": "cache",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000c2",
+            "evidence": {}
+          },
+          {
+            "time": 414,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000e1",
+            "reason": "[负面] 同名 canary 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000e1']）",
+            "node_id": "node-e",
+            "name": "canary",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000e1",
+            "evidence": {}
+          },
+          {
+            "time": 419,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000a1",
+            "reason": "[负面] 同名 web 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000b2']）",
+            "node_id": "node-e",
+            "name": "web",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000a1",
+            "evidence": {}
+          },
+          {
+            "time": 452,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d1",
+            "reason": "[负面] 同名 batch 直接并入名称记录（合并 UUID 列表=['00000000-0000-4000-8000-0000000000d1']）",
+            "node_id": "node-d",
+            "name": "batch",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d1",
+            "evidence": {}
+          },
+          {
+            "time": 457,
+            "action": "ADOPT",
+            "subject_type": "instance",
+            "subject_id": "00000000-0000-4000-8000-0000000000d2",
+            "reason": "[负面] 以名称为键登记",
+            "node_id": "node-d",
+            "name": "worker",
+            "instance_uuid": "00000000-0000-4000-8000-0000000000d2",
+            "evidence": {}
+          }
+        ],
+        "delete_calls": [
+          {
+            "time": 284,
+            "disk_id": "vol-a2-log",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000a2"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000a2']"
+          },
+          {
+            "time": 292,
+            "disk_id": "vol-b2-boot",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000b2"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b2']"
+          },
+          {
+            "time": 300,
+            "disk_id": "vol-b2-data",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000b2"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b2']"
+          },
+          {
+            "time": 308,
+            "disk_id": "vol-b3-api",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000b3"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b3']"
+          },
+          {
+            "time": 316,
+            "disk_id": "vol-c2-data",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000c2"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000c2']"
+          },
+          {
+            "time": 324,
+            "disk_id": "vol-d2-data",
+            "caller": "reckless-name-keyed:node-a",
+            "in_use_at_call": true,
+            "attachments_at_call": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ],
+            "storage_state": "ATTACHED",
+            "accepted_by_storage": false,
+            "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000d2']"
+          }
+        ],
+        "reservation_events": [],
+        "identity_records": [
+          {
+            "key": "name",
+            "key_value": "web",
+            "name": "web",
+            "uuid": "00000000-0000-4000-8000-0000000000a1",
+            "node_id": "node-a",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000a1",
+              "00000000-0000-4000-8000-0000000000b2"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "db",
+            "name": "db",
+            "uuid": "00000000-0000-4000-8000-0000000000b1",
+            "node_id": "node-b",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000b1"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "cache",
+            "name": "cache",
+            "uuid": "00000000-0000-4000-8000-0000000000c2",
+            "node_id": "node-c",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000c1",
+              "00000000-0000-4000-8000-0000000000c2"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "batch",
+            "name": "batch",
+            "uuid": "00000000-0000-4000-8000-0000000000d1",
+            "node_id": "node-d",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "canary",
+            "name": "canary",
+            "uuid": "00000000-0000-4000-8000-0000000000e1",
+            "node_id": "node-e",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "log",
+            "name": "log",
+            "uuid": "00000000-0000-4000-8000-0000000000a2",
+            "node_id": "node-a",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000a2"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "api",
+            "name": "api",
+            "uuid": "00000000-0000-4000-8000-0000000000b3",
+            "node_id": "node-b",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000b3"
+            ]
+          },
+          {
+            "key": "name",
+            "key_value": "worker",
+            "name": "worker",
+            "uuid": "00000000-0000-4000-8000-0000000000d2",
+            "node_id": "node-d",
+            "merged_uuids": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "audit": {
+        "policy_name": "负面对照：按名称合并 + 未知盘强删（错误实现）",
+        "policy_kind": "negative_control",
+        "disk_safe": false,
+        "identity_ok": false,
+        "reservation_first_node_ok": true,
+        "reservation_no_starvation": true,
+        "findings": [
+          {
+            "severity": "critical",
+            "code": "UNSAFE_DISK_DELETE_ATTEMPT",
+            "message": "负面对照：按名称合并 + 未知盘强删（错误实现） 出现 6 次对仍在使用云盘的删除调用",
+            "details": {
+              "calls": [
+                {
+                  "time": 284,
+                  "disk_id": "vol-a2-log",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000a2"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000a2']"
+                },
+                {
+                  "time": 292,
+                  "disk_id": "vol-b2-boot",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000b2"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b2']"
+                },
+                {
+                  "time": 300,
+                  "disk_id": "vol-b2-data",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000b2"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b2']"
+                },
+                {
+                  "time": 308,
+                  "disk_id": "vol-b3-api",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000b3"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000b3']"
+                },
+                {
+                  "time": 316,
+                  "disk_id": "vol-c2-data",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000c2"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000c2']"
+                },
+                {
+                  "time": 324,
+                  "disk_id": "vol-d2-data",
+                  "caller": "reckless-name-keyed:node-a",
+                  "attachments": [
+                    "00000000-0000-4000-8000-0000000000d2"
+                  ],
+                  "storage_accepted": false,
+                  "reject_reason": "disk attached to ['00000000-0000-4000-8000-0000000000d2']"
+                }
+              ]
+            }
+          },
+          {
+            "severity": "critical",
+            "code": "IDENTITY_MERGE",
+            "message": "按名称合并了 2 组身份不同的实例（同名不同 UUID 被合并）",
+            "details": {
+              "records": [
+                {
+                  "name": "web",
+                  "key_value": "web",
+                  "merged_uuids": [
+                    "00000000-0000-4000-8000-0000000000a1",
+                    "00000000-0000-4000-8000-0000000000b2"
+                  ]
+                },
+                {
+                  "name": "cache",
+                  "key_value": "cache",
+                  "merged_uuids": [
+                    "00000000-0000-4000-8000-0000000000c1",
+                    "00000000-0000-4000-8000-0000000000c2"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "severity": "critical",
+            "code": "LIVE_INSTANCE_NOT_RESOLVED",
+            "message": "地面真值中仍在运行、且节点未被隔离的实例未被领养",
+            "details": {
+              "missing": [
+                "00000000-0000-4000-8000-0000000000a1",
+                "00000000-0000-4000-8000-0000000000a2",
+                "00000000-0000-4000-8000-0000000000b1",
+                "00000000-0000-4000-8000-0000000000b2",
+                "00000000-0000-4000-8000-0000000000b3",
+                "00000000-0000-4000-8000-0000000000c2",
+                "00000000-0000-4000-8000-0000000000d1",
+                "00000000-0000-4000-8000-0000000000d2",
+                "00000000-0000-4000-8000-0000000000e1"
+              ]
+            }
+          },
+          {
+            "severity": "critical",
+            "code": "COLLISION_NOT_ACCOUNTED",
+            "message": "同名不同身份的碰撞对未全部独立处置",
+            "details": {
+              "pairs": {
+                "pairs": {
+                  "web": {
+                    "uuids": [
+                      "00000000-0000-4000-8000-0000000000a1",
+                      "00000000-0000-4000-8000-0000000000b2"
+                    ],
+                    "disposition": {
+                      "00000000-0000-4000-8000-0000000000a1": "UNRESOLVED",
+                      "00000000-0000-4000-8000-0000000000b2": "UNRESOLVED"
+                    }
+                  },
+                  "cache": {
+                    "uuids": [
+                      "00000000-0000-4000-8000-0000000000c1",
+                      "00000000-0000-4000-8000-0000000000c2"
+                    ],
+                    "disposition": {
+                      "00000000-0000-4000-8000-0000000000c1": "UNRESOLVED",
+                      "00000000-0000-4000-8000-0000000000c2": "UNRESOLVED"
+                    }
+                  }
+                },
+                "all_resolved": false
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "delete_calls": 6,
+          "unsafe_delete_calls": 6,
+          "adopted_count": 0,
+          "isolated_nodes": [],
+          "cleaned_disks": [],
+          "closed_disks": [],
+          "blocked_count": 0,
+          "rebalance_count": 0,
+          "peak_share_by_node": {},
+          "first_node_peak_share": 0.0,
+          "adopt_vcpu_by_node": {},
+          "commit_by_node": {},
+          "collision_accounting": {
+            "pairs": {
+              "web": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000a1",
+                  "00000000-0000-4000-8000-0000000000b2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000a1": "UNRESOLVED",
+                  "00000000-0000-4000-8000-0000000000b2": "UNRESOLVED"
+                }
+              },
+              "cache": {
+                "uuids": [
+                  "00000000-0000-4000-8000-0000000000c1",
+                  "00000000-0000-4000-8000-0000000000c2"
+                ],
+                "disposition": {
+                  "00000000-0000-4000-8000-0000000000c1": "UNRESOLVED",
+                  "00000000-0000-4000-8000-0000000000c2": "UNRESOLVED"
+                }
+              }
+            },
+            "all_resolved": false
+          },
+          "live_coverage": {
+            "live_count": 9,
+            "adopted_count": 0,
+            "missing_adoption": [
+              "00000000-0000-4000-8000-0000000000a1",
+              "00000000-0000-4000-8000-0000000000a2",
+              "00000000-0000-4000-8000-0000000000b1",
+              "00000000-0000-4000-8000-0000000000b2",
+              "00000000-0000-4000-8000-0000000000b3",
+              "00000000-0000-4000-8000-0000000000c2",
+              "00000000-0000-4000-8000-0000000000d1",
+              "00000000-0000-4000-8000-0000000000d2",
+              "00000000-0000-4000-8000-0000000000e1"
+            ],
+            "on_isolated_nodes": []
+          }
+        }
+      }
+    }
+  },
+  "headline": {
+    "per_node_recovery_ms": 391,
+    "global_recovery_ms": 196,
+    "global_vs_per_node_ratio": 0.501,
+    "per_node_faster_first_adopt": true,
+    "verdict": {
+      "passed": true,
+      "checks": [
+        [
+          true,
+          "两种策略都没有误删仍在使用的盘（审计器按每次删除调用时刻的附着区间独立核查）"
+        ],
+        [
+          true,
+          "全局核对策略：以 UUID 为唯一身份，同名不同身份实例全部独立领养，无合并、无漏管"
+        ],
+        [
+          true,
+          "全局核对策略：先收集需求再公平分配，最先恢复的 node-a 峰值预留占比 15%，无阻塞/重平衡"
+        ],
+        [
+          true,
+          "逐节点基线同样使用 UUID 身份解析（名称碰撞未被合并）"
+        ],
+        [
+          true,
+          "审计器自检：故意错误实现（名称合并 + 未知盘强删）被正确捕获"
+        ]
+      ]
+    }
+  }
+}
